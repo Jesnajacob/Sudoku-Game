@@ -1,0 +1,984 @@
+:root {
+    /* Color Palette - Default Blue Theme */
+    --bg-color: #0f172a;
+    --surface-color: #1e293b;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent-color: #f472b6;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --grid-line-color: #475569;
+    --cell-bg: #1e293b;
+    --cell-hover: #334155;
+    --cell-selected: #3b82f6aa;
+    --cell-related: #1e293b;
+    --error-color: #ef4444;
+    --success-color: #22c55e;
+    --prefilled-text: #94a3b8;
+    --user-text: #f8fafc;
+
+    --border-radius: 12px;
+}
+
+/* Themes */
+body.theme-emerald {
+    --primary-color: #10b981;
+    --primary-hover: #059669;
+    --cell-selected: #10b981aa;
+}
+
+body.theme-purple {
+    --primary-color: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --cell-selected: #8b5cf6aa;
+}
+
+body.theme-orange {
+    --primary-color: #f97316;
+    --primary-hover: #ea580c;
+    --cell-selected: #f97316aa;
+}
+
+/* --- New Character Themes --- */
+/* 1. Tom and Jerry */
+body.theme-tomjerry {
+    --primary-color: #f59e0b;
+    --primary-hover: #d97706;
+    --cell-selected: #f59e0baa;
+    --grid-line-color: #92400e;
+    --cell-bg: rgba(120, 53, 15, 0.3);
+    --cell-hover: rgba(217, 119, 6, 0.2);
+}
+
+body.theme-tomjerry #main-menu::before,
+body.theme-tomjerry #game-screen::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('tom_jerry.jpg');
+}
+
+/* 2. Spider-Man */
+body.theme-spiderman {
+    --primary-color: #ef4444;
+    --primary-hover: #b91c1c;
+    --cell-selected: #ef4444aa;
+    --grid-line-color: #7f1d1d;
+    --cell-bg: rgba(127, 29, 29, 0.3);
+    --cell-hover: rgba(185, 28, 28, 0.2);
+}
+
+body.theme-spiderman #main-menu::before,
+body.theme-spiderman #game-screen::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('spiderman.jpg');
+}
+
+/* 3. Cinderella */
+body.theme-cinderella {
+    --primary-color: #60a5fa;
+    --primary-hover: #2563eb;
+    --cell-selected: #60a5faaa;
+    --grid-line-color: #1e3a8a;
+    --cell-bg: rgba(30, 58, 138, 0.3);
+    --cell-hover: rgba(37, 99, 235, 0.2);
+}
+
+body.theme-cinderella #main-menu::before,
+body.theme-cinderella #game-screen::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('cinderella.jpg');
+}
+
+/* 4. Mr. Bean */
+body.theme-mrbean {
+    --primary-color: #84cc16;
+    --primary-hover: #4d7c0f;
+    --cell-selected: #84cc16aa;
+    --grid-line-color: #365314;
+    --cell-bg: rgba(54, 83, 20, 0.3);
+    --cell-hover: rgba(77, 124, 15, 0.2);
+}
+
+body.theme-mrbean #main-menu::before,
+body.theme-mrbean #game-screen::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('mr_bean.jpg');
+}
+
+/* 5. Chhota Bheem */
+body.theme-chhotabheem {
+    --primary-color: #fb923c;
+    --primary-hover: #c2410c;
+    --cell-selected: #fb923caa;
+    --grid-line-color: #7c2d12;
+    --cell-bg: rgba(124, 45, 18, 0.3);
+    --cell-hover: rgba(194, 65, 12, 0.2);
+}
+
+body.theme-chhotabheem #main-menu::before,
+body.theme-chhotabheem #game-screen::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('chhota_bheem.jpg');
+}
+
+/* 6. Pokémon */
+body.theme-pokemon {
+    --primary-color: #eab308;
+    --primary-hover: #a16207;
+    --cell-selected: #eab308aa;
+    --text-primary: #fff;
+    --grid-line-color: #713f12;
+    --cell-bg: rgba(113, 63, 18, 0.3);
+    --cell-hover: rgba(161, 98, 7, 0.2);
+}
+
+body.theme-pokemon #main-menu::before,
+body.theme-pokemon #game-screen::before {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('pokemon.jpg');
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+    /* Prevent scroll */
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    z-index: 10;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Intro Screen */
+#intro-screen {
+    background: var(--bg-color);
+    flex-direction: column;
+}
+
+.intro-content {
+    text-align: center;
+}
+
+.intro-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+.loader-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 15px);
+    gap: 5px;
+    margin: 20px auto;
+}
+
+.loader-grid div {
+    width: 15px;
+    height: 15px;
+    background: var(--primary-color);
+    animation: pulse 1s infinite alternate;
+}
+
+.loader-grid div:nth-child(even) {
+    animation-delay: 0.2s;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Main Menu */
+#main-menu,
+#game-screen {
+    position: absolute;
+    /* Restore absolute to fill screen via .screen class logic or explicit */
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* ensure no spillover */
+}
+
+/* Default Background for Menu & Animation Base */
+#main-menu::before,
+#game-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #0f172a;
+    background-size: 100% 100%;
+    /* Stretch to fill */
+    background-position: center top;
+    /* Focus on top (heads) if aspect ratio differs */
+    background-repeat: no-repeat;
+    animation: softZoom 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#main-menu::before {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.85)),
+        url('sudoku.png');
+}
+
+@keyframes softZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+/* Floating Numbers Effect */
+.floating-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    perspective: 1000px;
+    /* Add depth */
+}
+
+.floating-number {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.2);
+    /* Increased opacity */
+    font-weight: 900;
+    font-size: 4rem;
+    user-select: none;
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 15px rgba(100, 180, 255, 0.6), 0 0 30px rgba(100, 180, 255, 0.3);
+    /* Blue glow */
+    will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.5;
+        /* Fade in brighter */
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.2);
+        /* Grow as they rise */
+        opacity: 0;
+    }
+}
+
+.menu-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle gradient border effect via pseudo-element */
+.menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-card h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    background: linear-gradient(to right, #60a5fa, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.3));
+    letter-spacing: -1px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.diff-select-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.menu-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(30, 41, 59, 0.5);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.menu-btn.active {
+    border-color: var(--primary-color);
+    color: white;
+    background: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.theme-select-menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+}
+
+.theme-btn.active {
+    border-color: white;
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.menu-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.large {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin-top: 0;
+    /* Updated for flex layout */
+}
+
+.action-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.action-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.modal.large-modal {
+    width: 90%;
+    max-width: 500px;
+    text-align: left;
+}
+
+.rules-list {
+    text-align: left;
+    margin: 20px 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.rules-list li {
+    margin-bottom: 10px;
+}
+
+/* Game Screen Adjustments */
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Normally these would be set, but flex/center on body handles positioning */
+    z-index: 5;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.game-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.timer {
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.player-display {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+/* Grid & Cell Styles are same as before */
+.game-board-container {
+    background: var(--grid-line-color);
+    padding: 4px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 1px;
+    background: var(--grid-line-color);
+    border: 2px solid var(--grid-line-color);
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: var(--cell-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--user-text);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+    position: relative;
+}
+
+.cell.prefilled {
+    color: var(--prefilled-text);
+}
+
+.cell:nth-child(3n) {
+    border-right: 2px solid var(--grid-line-color);
+}
+
+.cell:nth-child(9n) {
+    border-right: none;
+}
+
+.cell.b-bottom {
+    border-bottom: 2px solid var(--grid-line-color);
+}
+
+.cell:hover {
+    background: var(--cell-hover);
+}
+
+.cell.selected {
+    background: var(--cell-selected) !important;
+    color: white;
+}
+
+.cell.related {
+    background: var(--surface-color);
+}
+
+.cell.same-num {
+    background: rgba(59, 130, 246, 0.4);
+}
+
+/* Animation for disappearing wrong number */
+@keyframes fadeOut {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        color: var(--error-color);
+    }
+
+    100% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+}
+
+.cell.disappear span {
+    animation: fadeOut 0.5s forwards;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+}
+
+@media (max-width: 400px) {
+    .numpad {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.num-btn {
+    background: var(--surface-color);
+    border: none;
+    color: var(--text-primary);
+    padding: 15px 0;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.num-btn:active {
+    transform: scale(0.95);
+    background: var(--primary-color);
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.action-btn {
+    flex: 1;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+/* Main CTA Button */
+.action-btn.primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s;
+}
+
+.action-btn.primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal {
+    background: var(--surface-color);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    max-width: 90%;
+    width: 300px;
+    transform: scale(1);
+    transition: transform 0.3s;
+}
+
+.modal-overlay.hidden .modal {
+    transform: scale(0.8);
+}
+
+.modal h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--success-color);
+}
+
+/* Initial Popup Animation */
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.cell span {
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Intro Screen Updates */
+/* --- 3D Flying Grid Animation (Video Simulation) --- */
+#intro-screen {
+    background: #000;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* Remove old background/pseudo-elements if they exist */
+#intro-screen::before {
+    display: none;
+}
+
+.animation-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vw;
+    height: 200vh;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.grid-plane {
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    width: 200%;
+    height: 300%;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.5) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.5) 2px, transparent 2px);
+    background-size: 100px 100px;
+    background-position: center center;
+    transform-origin: center center;
+    transform: rotateX(60deg) scale(2);
+    animation: flyOver 2s linear infinite;
+    mask-image: linear-gradient(to top, black 20%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to top, black 20%, transparent 80%);
+    opacity: 0.8;
+    box-shadow: 0 0 100px rgba(59, 130, 246, 0.5);
+}
+
+@keyframes flyOver {
+    0% {
+        transform: rotateX(60deg) translateY(0) scale(2);
+    }
+
+    100% {
+        transform: rotateX(60deg) translateY(100px) scale(2);
+    }
+}
+
+/* Blend Entry */
+.intro-content {
+    z-index: 10;
+    text-align: center;
+    position: relative;
+    padding: 100px;
+    /* Radial gradient to make text pop against grid */
+    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.9) 0%, transparent 70%);
+}
+
+.golden-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    text-shadow:
+        0px 2px 0px #b8860b,
+        0px 4px 5px rgba(0, 0, 0, 0.5),
+        0px 0px 20px rgba(255, 215, 0, 0.5);
+    background: linear-gradient(to bottom, #fffbe0 0%, #ffd700 50%, #b8860b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+}
+
+.intro-subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    letter-spacing: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 30px;
+}
+
+/* Intro -> Main Menu Transition Blend */
+#intro-screen.zoom-out .intro-content {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+#intro-screen.zoom-out {
+    animation: cameraZoom 1.5s forwards cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+@keyframes cameraZoom {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    80% {
+        opacity: 0;
+        transform: scale(3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(3);
+        pointer-events: none;
+    }
+}
+
+.golden-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    text-shadow:
+        0px 2px 0px #b8860b,
+        0px 4px 5px rgba(0, 0, 0, 0.5),
+        0px 0px 20px rgba(255, 215, 0, 0.5);
+    background: linear-gradient(to bottom, #fffbe0 0%, #ffd700 50%, #b8860b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+}
+
+.intro-subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    letter-spacing: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 30px;
+}
+
+.loader-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.loader-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: #ffd700;
+    animation: loadProgress 2.5s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+    0% {
+        width: 0%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}

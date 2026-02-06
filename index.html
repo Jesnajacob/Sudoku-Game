@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Premium</title>
+    <meta name="description" content="A premium, responsive Sudoku game with checking, timer, and difficulty levels.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="screen active">
+        <div class="animation-container">
+            <div class="grid-plane"></div>
+        </div>
+        <div class="intro-content">
+            <h1 class="intro-title golden-text">SUDOKU</h1>
+            <p class="intro-subtitle">CASUAL BOARD GAME</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen hidden">
+        <div class="floating-container" id="floating-bg"></div>
+        <div class="menu-card">
+            <h1>Welcome</h1>
+
+            <div class="form-group">
+                <label for="player-name">Player Name</label>
+                <input type="text" id="player-name" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label>Difficulty</label>
+                <div class="diff-select-menu">
+                    <button class="menu-btn diff-opt active" data-diff="easy">Easy</button>
+                    <button class="menu-btn diff-opt" data-diff="medium">Medium</button>
+                    <button class="menu-btn diff-opt" data-diff="hard">Hard</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Theme</label>
+                <div class="theme-select-menu">
+                    <!-- Standard -->
+                    <button class="theme-btn active" data-theme="blue" title="Standard">🔵</button>
+                    <!-- New Themes -->
+                    <button class="theme-btn" data-theme="tomjerry" title="Tom & Jerry">🐱</button>
+                    <button class="theme-btn" data-theme="spiderman" title="Spider-Man">🕷️</button>
+                    <button class="theme-btn" data-theme="cinderella" title="Cinderella">👠</button>
+                    <button class="theme-btn" data-theme="mrbean" title="Mr. Bean">🧸</button>
+                    <button class="theme-btn" data-theme="chhotabheem" title="Chhota Bheem">💪</button>
+                    <button class="theme-btn" data-theme="pokemon" title="Pokémon">⚡</button>
+                </div>
+            </div>
+
+            <div class="menu-actions">
+                <button id="btn-instructions" class="action-btn secondary large">How to Play</button>
+                <button id="btn-start-game" class="action-btn primary large">Start Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <div class="app-container">
+            <header class="game-header">
+                <h1>Sudoku</h1>
+                <div class="game-info">
+                    <div class="player-display">Player: <span id="display-name">Guest</span></div>
+                    <div class="timer" id="timer">00:00</div>
+                </div>
+            </header>
+
+            <main class="game-board-container">
+                <div id="sudoku-grid" class="sudoku-grid">
+                    <!-- 81 cells will be generated here -->
+                </div>
+            </main>
+
+            <section class="controls">
+                <div class="numpad" id="numpad">
+                    <!-- Numbers 1-9 -->
+                    <button class="num-btn" data-num="1">1</button>
+                    <button class="num-btn" data-num="2">2</button>
+                    <button class="num-btn" data-num="3">3</button>
+                    <button class="num-btn" data-num="4">4</button>
+                    <button class="num-btn" data-num="5">5</button>
+                    <button class="num-btn" data-num="6">6</button>
+                    <button class="num-btn" data-num="7">7</button>
+                    <button class="num-btn" data-num="8">8</button>
+                    <button class="num-btn" data-num="9">9</button>
+                    <button class="num-btn" data-num="X">⌫</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-back-menu" class="action-btn">Menu</button>
+                    <button id="btn-undo" class="action-btn">Undo</button>
+                    <button id="btn-new-game" class="action-btn primary">Reset</button>
+                </div>
+            </section>
+        </div>
+
+
+
+        <!-- Completion Modal -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal">
+                <h2>Solved!</h2>
+                <p>Time: <span id="final-time">00:00</span></p>
+                <p id="completion-message">Great job!</p>
+                <button id="btn-play-again" class="action-btn primary">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal-overlay hidden">
+        <div class="modal large-modal">
+            <h2>How to Play</h2>
+            <ul class="rules-list">
+                <li>Sudoku has a 9×9 box grid.</li>
+                <li>Fill numbers from 1 to 9 in the empty spaces.</li>
+                <li>Each row must have numbers 1–9 only once.</li>
+                <li>Each column must have numbers 1–9 only once.</li>
+                <li>Each small 3×3 box must also have numbers 1–9 only once.</li>
+                <li>Numbers should not repeat in any row, column, or 3×3 box.</li>
+                <li>Look at filled numbers and find the missing number.</li>
+                <li>Place the number where it fits without breaking the rule.</li>
+                <li>Continue until all boxes are filled correctly.</li>
+            </ul>
+            <button id="btn-close-instructions" class="action-btn primary">Got it!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
